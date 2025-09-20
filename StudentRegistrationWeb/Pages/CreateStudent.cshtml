@@ -1,0 +1,48 @@
+﻿@page
+@model StudentRegistrationWeb.Pages.CreateStudentModel
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<h2>Register a New Student</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="NewStudent.StudentID"></label>
+        <input asp-for="NewStudent.StudentID" class="form-control" />
+        <span asp-validation-for="NewStudent.StudentID" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="NewStudent.FullName"></label>
+        <input asp-for="NewStudent.FullName" class="form-control" />
+        <span asp-validation-for="NewStudent.FullName" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="NewStudent.Gender"></label>
+        <select asp-for="NewStudent.Gender" asp-items="Model.GenderOptions" class="form-control">
+            <option value="">-- Select Gender --</option>
+        </select>
+        <span asp-validation-for="NewStudent.Gender" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="NewStudent.Course"></label>
+        <select asp-for="NewStudent.Course" asp-items="Model.CourseOptions" class="form-control">
+            <option value="">-- Select Course --</option>
+        </select>
+        <span asp-validation-for="NewStudent.Course" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="NewStudent.ContactNumber"></label>
+        <input asp-for="NewStudent.ContactNumber" class="form-control" />
+        <span asp-validation-for="NewStudent.ContactNumber" class="text-danger"></span>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <button type="reset" class="btn btn-secondary">Reset</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info mt-3">@Model.Message</div>
+}
